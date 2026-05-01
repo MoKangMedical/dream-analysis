@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>梦境解析 — 梦的解析</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="../index.html" class="logo">🌙 梦的解析</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">首页</a></li>
+                <li><a href="../index.html#courses">系统课程</a></li>
+                <li><a href="../index.html#dictionary">梦境词典</a></li>
+                <li><a href="../index.html#insights">人生思考</a></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">☰</div>
+        </div>
+    </nav>
+
+    <section style="padding-top: 120px; min-height: 100vh;">
+        <div class="container" style="max-width: 800px;">
+            <h1 class="section-title" style="text-align: left; margin-bottom: 8px;">🔮 梦境解析</h1>
+            <p style="color: var(--text-muted); margin-bottom: 40px;">记录你的梦境，让心理学为你解读其中的含义</p>
+
+            <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 40px;">
+                <div style="margin-bottom: 24px;">
+                    <label style="display: block; color: var(--text-muted); font-size: 14px; margin-bottom: 8px;">梦境标题</label>
+                    <input type="text" id="dreamTitle" placeholder="给你的梦取个名字，如：飞翔的梦" style="width: 100%; padding: 14px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg-dark); color: var(--text); font-size: 15px; font-family: var(--font-sans); outline: none;">
+                </div>
+
+                <div style="margin-bottom: 24px;">
+                    <label style="display: block; color: var(--text-muted); font-size: 14px; margin-bottom: 8px;">梦境内容</label>
+                    <textarea id="dreamContent" rows="8" placeholder="尽可能详细地描述你的梦境...&#10;&#10;包括：&#10;· 梦中发生了什么？&#10;· 有哪些人物或动物？&#10;· 你的情绪如何？&#10;· 有哪些印象深刻的画面？" style="width: 100%; padding: 14px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg-dark); color: var(--text); font-size: 15px; font-family: var(--font-sans); outline: none; resize: vertical;"></textarea>
+                </div>
+
+                <div style="margin-bottom: 24px;">
+                    <label style="display: block; color: var(--text-muted); font-size: 14px; margin-bottom: 8px;">梦中情绪</label>
+                    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                        <button class="emotion-btn" onclick="toggleEmotion(this)">😊 开心</button>
+                        <button class="emotion-btn" onclick="toggleEmotion(this)">😰 焦虑</button>
+                        <button class="emotion-btn" onclick="toggleEmotion(this)">😢 悲伤</button>
+                        <button class="emotion-btn" onclick="toggleEmotion(this)">😨 恐惧</button>
+                        <button class="emotion-btn" onclick="toggleEmotion(this)">😡 愤怒</button>
+                        <button class="emotion-btn" onclick="toggleEmotion(this)">😲 惊讶</button>
+                        <button class="emotion-btn" onclick="toggleEmotion(this)">😐 平静</button>
+                        <button class="emotion-btn" onclick="toggleEmotion(this)">🥰 幸福</button>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 32px;">
+                    <label style="display: block; color: var(--text-muted); font-size: 14px; margin-bottom: 8px;">最近生活状况（可选）</label>
+                    <textarea id="lifeContext" rows="3" placeholder="最近有什么重要的事情发生吗？有什么困扰你的问题？" style="width: 100%; padding: 14px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg-dark); color: var(--text); font-size: 15px; font-family: var(--font-sans); outline: none; resize: vertical;"></textarea>
+                </div>
+
+                <button onclick="analyzeDream()" class="btn btn-primary btn-lg" style="width: 100%;">🔮 开始解析</button>
+            </div>
+
+            <!-- 解析结果 -->
+            <div id="analysisResult" style="display: none; margin-top: 32px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 40px;">
+                <h3 style="font-size: 22px; margin-bottom: 20px; color: var(--primary);">✨ 梦境解析结果</h3>
+                <div id="analysisContent" style="color: var(--text-muted); line-height: 1.8;"></div>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        .emotion-btn {
+            padding: 8px 16px;
+            border-radius: 50px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: var(--font-sans);
+        }
+        .emotion-btn:hover, .emotion-btn.active {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: rgba(108, 99, 255, 0.1);
+        }
+    </style>
+
+    <script>
+        function toggleEmotion(btn) {
+            btn.classList.toggle('active');
+        }
+
+        function analyzeDream() {
+            const title = document.getElementById('dreamTitle').value;
+            const content = document.getElementById('dreamContent').value;
+            const emotions = [...document.querySelectorAll('.emotion-btn.active')].map(b => b.textContent.trim());
+            const context = document.getElementById('lifeContext').value;
+
+            if (!content.trim()) {
+                alert('请描述你的梦境内容');
+                return;
+            }
+
+            // 简单的关键词匹配分析
+            const keywords = {
+                '飞': { symbol: '飞翔', meaning: '飞翔象征自由和超越。你可能渴望摆脱当前的束缚，追求更高的目标。' },
+                '水': { symbol: '水', meaning: '水象征情绪。你的潜意识可能在处理某种强烈的情感。' },
+                '蛇': { symbol: '蛇', meaning: '蛇象征转变和智慧。你可能正在经历某种重要的个人转变。' },
+                '追': { symbol: '被追赶', meaning: '被追赶象征逃避。你可能在回避某个问题或不愿面对的情绪。' },
+                '掉': { symbol: '坠落', meaning: '坠落象征失控感。你可能在生活中感到某种不确定或不安全。' },
+                '死': { symbol: '死亡', meaning: '梦见死亡象征转变，旧的自我正在消亡，新的自我正在诞生。' },
+                '牙': { symbol: '牙齿脱落', meaning: '牙齿脱落通常与焦虑有关，可能反映对衰老或社交的担忧。' },
+                '考': { symbol: '考试', meaning: '考试梦反映对被评判的焦虑和对自我能力的怀疑。' },
+            };
+
+            let analysis = `<h4 style="color: var(--text); margin-bottom: 12px;">📖 「${title || '你的梦'}」</h4>`;
+            analysis += `<p style="margin-bottom: 20px;">基于你的梦境描述，以下是从心理学角度的初步解析：</p>`;
+
+            let foundSymbol = false;
+            for (const [key, value] of Object.entries(keywords)) {
+                if (content.includes(key)) {
+                    analysis += `<div style="margin-bottom: 16px; padding: 16px; background: rgba(108,99,255,0.1); border-radius: 8px;">
+                        <strong style="color: var(--primary);">${value.symbol}</strong>
+                        <p style="margin-top: 8px;">${value.meaning}</p>
+                    </div>`;
+                    foundSymbol = true;
+                }
+            }
+
+            if (!foundSymbol) {
+                analysis += `<p style="margin-bottom: 16px;">你的梦境包含了丰富的象征元素。每个细节都可能承载着潜意识的信息。</p>`;
+            }
+
+            if (emotions.length > 0) {
+                analysis += `<p style="margin-bottom: 12px;"><strong style="color: var(--secondary);">情绪分析：</strong>你在梦中感到 ${emotions.join('、')}，这反映了你当前的情感状态。</p>`;
+            }
+
+            analysis += `<div style="margin-top: 24px; padding: 16px; background: rgba(67,233,123,0.1); border-radius: 8px;">
+                <strong style="color: var(--accent);">💡 建议</strong>
+                <p style="margin-top: 8px;">尝试记录更多梦境细节，关注反复出现的主题。如果这个梦让你感到困扰，可以尝试自由联想法——写下梦中每个元素让你联想到什么。</p>
+            </div>`;
+
+            document.getElementById('analysisContent').innerHTML = analysis;
+            document.getElementById('analysisResult').style.display = 'block';
+            document.getElementById('analysisResult').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>
